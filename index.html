@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Camellia Cafe | Niğde Butik Kahve Evi & Dijital QR Menü</title>
+    <meta name="description" content="The Camellia Cafe Niğde — Aşağı Kayabaşı Mah., Alparslan Türkeş Bulvarı'nda şömine sıcaklığında nitelikli kahveler, dünya çayları, taze tatlılar ve ferah teras keyfi. Her gün 10:00 – 00:00 açık.">
+
+    <!-- Google Fonts: Playfair Display (Zarif Serif Başlıklar) & Plus Jakarta Sans (Temiz Gövde Metni) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Özel Renk Paleti ve Yazı Tipi Yapılandırması -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        camellia: {
+                            forest: '#183428',
+                            forestDeep: '#10251C',
+                            forestLight: '#244A39',
+                            cream: '#FBF8F2',
+                            sand: '#F3ECE1',
+                            sandBorder: '#E5DAC8',
+                            espresso: '#221C18',
+                            mocha: '#5A4D43',
+                            gold: '#C59352',
+                            goldDark: '#A6783C',
+                            goldSoft: '#F6EBD9',
+                        }
+                    },
+                    boxShadow: {
+                        'boutique': '0 14px 36px -14px rgba(24, 52, 40, 0.14)',
+                        'card': '0 6px 24px -8px rgba(34, 28, 24, 0.08)',
+                        'glow': '0 0 40px -10px rgba(197, 147, 82, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Hafif Yatay Kaydırma Çubuğu Gizleme ve İnce Doku Stilleri -->
+    <style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .botanical-pattern {
+            background-image: radial-gradient(rgba(197, 147, 82, 0.16) 1px, transparent 1px);
+            background-size: 22px 22px;
+        }
+    </style>
+</head>
+<body class="bg-camellia-cream text-camellia-espresso font-sans antialiased overflow-x-hidden pb-20 md:pb-0 selection:bg-camellia-gold/25 selection:text-camellia-forest">
+
+    <!-- Bildirim (Toast) Alanı - alert() yerine modern mesaj kutusu -->
+    <div id="toast-container" class="fixed top-20 right-4 left-4 md:left-auto md:w-96 z-50 pointer-events-none flex flex-col gap-2" aria-live="polite"></div>
+
+    <!-- 1. YAPIŞKAN ÜST MENÜ (STICKY NAVBAR) -->
+    <header class="sticky top-0 z-40 bg-camellia-cream/95 backdrop-blur-md border-b border-camellia-sandBorder/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-18 py-3.5">
+                <!-- Marka Logosu: Zarif Kamelya / Yaprak Amblemi -->
+                <a href="#" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-11 h-11 rounded-2xl bg-camellia-forest flex items-center justify-center shadow-md group-hover:bg-camellia-forestLight transition-colors relative overflow-hidden">
+                        <!-- Zarif Kamelya Çiçeği ve Yaprak SVG Amblemi -->
+                        <svg class="w-7 h-7 text-camellia-gold" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M18 6C15.5 9.8 14.8 13.5 18 17.5C21.2 13.5 20.5 9.8 18 6Z" fill="currentColor" opacity="0.95"/>
+                            <path d="M29.2 14.2C24.8 13.5 21.1 14.3 18.5 18.2C23.1 19.6 26.7 17.9 29.2 14.2Z" fill="currentColor" opacity="0.85"/>
+                            <path d="M6.8 14.2C11.2 13.5 14.9 14.3 17.5 18.2C12.9 19.6 9.3 17.9 6.8 14.2Z" fill="currentColor" opacity="0.85"/>
+                            <path d="M25.4 26.8C24.2 22.5 21.8 19.7 18.2 18.9C18.5 23.4 21.2 25.9 25.4 26.8Z" fill="currentColor" opacity="0.75"/>
+                            <path d="M10.6 26.8C11.8 22.5 14.2 19.7 17.8 18.9C17.5 23.4 14.8 25.9 10.6 26.8Z" fill="currentColor" opacity="0.75"/>
+                            <circle cx="18" cy="18.2" r="2.1" fill="#FBF8F2"/>
+                            <path d="M18 23.5V30.5" stroke="#FBF8F2" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/>
+                            <path d="M18 28.5C20.8 28.5 23 26.8 23.8 24.8" stroke="#C59352" stroke-width="1.3" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block font-serif font-bold text-lg sm:text-xl tracking-tight text-camellia-forest">The Camellia Cafe</span>
+                        <span class="block text-[11px] font-semibold uppercase tracking-[0.18em] text-camellia-goldDark">Niğde &bull; Butik Kahve</span>
+                    </div>
+                </a>
+
+                <!-- Masaüstü Navigasyon Linkleri -->
+                <nav class="hidden lg:flex items-center gap-8 text-sm font-semibold text-camellia-mocha" aria-label="Ana Navigasyon">
+                    <a href="#menu" class="hover:text-camellia-forest transition-colors">QR Menü</a>
+                    <a href="#atmosfer" class="hover:text-camellia-forest transition-colors">Atmosfer</a>
+                    <a href="#rezervasyon" class="hover:text-camellia-forest transition-colors">Rezervasyon</a>
+                    <a href="#iletisim" class="hover:text-camellia-forest transition-colors">İletişim</a>
+                </nav>
+
+                <!-- Sağ Vurgulu Dijital QR Menü Butonu -->
+                <div class="hidden md:flex items-center gap-3">
+                    <button type="button" onclick="openQrModal()" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-camellia-sand hover:bg-camellia-sandBorder/70 text-camellia-forest text-xs font-bold transition-colors border border-camellia-sandBorder">
+                        <svg class="w-4 h-4 text-camellia-goldDark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 9.375v-4.5z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 6.75h.75v.75h-.75v-.75zM6.75 16.5h.75v.75h-.75v-.75zM16.5 6.75h.75v.75h-.75v-.75zM13.5 13.5h.75v.75h-.75v-.75zM13.5 19.5h.75v.75h-.75v-.75zM19.5 13.5h.75v.75h-.75v-.75zM19.5 19.5h.75v.75h-.75v-.75zM16.5 16.5h.75v.75h-.75v-.75z"/>
+                        </svg>
+                        <span>Masa QR</span>
+                    </button>
+                    <a href="#menu" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-camellia-forest hover:bg-camellia-forestDeep text-camellia-cream text-sm font-semibold shadow-sm transition-all">
+                        <span>Dijital QR Menü</span>
+                        <svg class="w-4 h-4 text-camellia-gold" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Mobil Hamburger Butonu -->
+                <button id="mobile-menu-btn" type="button" class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-camellia-forest hover:bg-camellia-sand focus:outline-none focus:ring-2 focus:ring-camellia-gold" aria-controls="mobile-menu" aria-expanded="false" aria-label="Menüyü Aç">
+                    <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
+                    </svg>
+                    <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobil Açılır Menü -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-camellia-cream border-t border-camellia-sandBorder px-4 pt-2 pb-5 shadow-lg">
+            <nav class="flex flex-col space-y-1">
+                <a href="#menu" class="mobile-nav-link px-3.5 py-3 rounded-xl text-base font-semibold text-camellia-espresso hover:bg-camellia-sand hover:text-camellia-forest">Dijital QR Menü</a>
+                <a href="#atmosfer" class="mobile-nav-link px-3.5 py-3 rounded-xl text-base font-semibold text-camellia-espresso hover:bg-camellia-sand hover:text-camellia-forest">Atmosfer & Olanaklar</a>
+                <a href="#rezervasyon" class="mobile-nav-link px-3.5 py-3 rounded-xl text-base font-semibold text-camellia-espresso hover:bg-camellia-sand hover:text-camellia-forest">Masa Rezervasyonu</a>
+                <a href="#iletisim" class="mobile-nav-link px-3.5 py-3 rounded-xl text-base font-semibold text-camellia-espresso hover:bg-camellia-sand hover:text-camellia-forest">İletişim & Konum</a>
+            </nav>
+            <div class="mt-4 pt-4 border-t border-camellia-sandBorder grid grid-cols-2 gap-2.5">
+                <button type="button" onclick="openQrModal()" class="flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-camellia-sand text-camellia-forest text-sm font-bold border border-camellia-sandBorder">
+                    <span>Masa QR Önizle</span>
+                </button>
+                <a href="https://wa.me/905335813699?text=Merhaba%20The%20Camellia%20Cafe%2C%20masa%20rezervasyonu%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-camellia-forest text-camellia-cream text-sm font-bold">
+                    <span>WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. HERO BÖLÜMÜ (EDİTORYAL BUTİK KAFE KARŞILAMA) -->
+        <section class="relative overflow-hidden pt-10 pb-16 lg:pt-16 lg:pb-24">
+            <!-- Dekoratif Sıcak Arka Plan Işıkları -->
+            <div class="pointer-events-none absolute -top-24 right-0 w-96 h-96 rounded-full bg-camellia-gold/15 blur-3xl"></div>
+            <div class="pointer-events-none absolute bottom-0 -left-24 w-80 h-80 rounded-full bg-camellia-forest/10 blur-3xl"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+                    <!-- Sol Kolon: Rozetler, Editoryal Başlık ve Ana CTA'lar -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <!-- Durum ve Google Puan Rozetleri -->
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-camellia-forest text-camellia-cream text-xs font-semibold tracking-wide shadow-sm">
+                                <span class="w-2 h-2 rounded-full bg-camellia-gold animate-pulse"></span>
+                                <span>Her Gün 10:00 – 00:00 Açık &bull; Niğde</span>
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-camellia-sand border border-camellia-sandBorder text-camellia-espresso text-xs font-bold">
+                                <svg class="w-3.5 h-3.5 text-camellia-gold fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                </svg>
+                                <span>4.3 / 5</span>
+                                <span class="text-camellia-mocha font-medium">&bull; 232+ Misafir Yorumu</span>
+                            </span>
+                        </div>
+
+                        <!-- Ana Editoryal Başlık -->
+                        <h1 class="font-serif font-semibold text-4xl sm:text-5xl lg:text-[3.5rem] text-camellia-forest leading-[1.12] tracking-tight">
+                            Şömine Sıcaklığında Kahve, <span class="italic text-camellia-goldDark">Terasta Keyifli Anlar</span>
+                        </h1>
+
+                        <!-- Sıcak Alt Açıklama -->
+                        <p class="text-base sm:text-lg text-camellia-mocha leading-relaxed max-w-2xl">
+                            Aşağı Kayabaşı'nın kalbinde özenle kavrulmuş nitelikli kahveler, aromatik dünya çayları ve günlük taze tatlılarla günün temposuna zarif bir mola verin. İster şömine başında keyifli bir sohbet, ister ferah terasımızda sakin bir çalışma saati.
+                        </p>
+
+                        <!-- Ana CTA Butonları -->
+                        <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+                            <a href="#menu" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-camellia-forest hover:bg-camellia-forestDeep text-camellia-cream font-semibold text-base shadow-boutique transition-all hover:-translate-y-0.5">
+                                <svg class="w-5 h-5 text-camellia-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/>
+                                </svg>
+                                <span>Dijital QR Menüyü İncele</span>
+                            </a>
+                            <a href="#rezervasyon" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-camellia-sand hover:bg-camellia-sandBorder/70 text-camellia-forest font-bold text-base border border-camellia-sandBorder transition-all hover:-translate-y-0.5">
+                                <svg class="w-5 h-5 text-camellia-goldDark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/>
+                                </svg>
+                                <span>WhatsApp Rezervasyon</span>
+                            </a>
+                        </div>
+
+                        <!-- Alt Adres Özeti -->
+                        <div class="pt-2 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-camellia-mocha font-medium">
+                            <span class="inline-flex items-center gap-1.5">
+                                <svg class="w-4 h-4 text-camellia-goldDark shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+                                Alparslan Türkeş Blv., Saraç Sk., Niğde
+                            </span>
+                            <span class="inline-flex items-center gap-1.5">
+                                <svg class="w-4 h-4 text-camellia-goldDark shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+                                0533 581 36 99
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Sağ Kolon: Şık Butik Atmosfer ve Öne Çıkan Ayrıcalıklar Kartı -->
+                    <div class="lg:col-span-5">
+                        <div class="rounded-[2rem] bg-camellia-forest text-camellia-cream p-6 sm:p-8 shadow-boutique relative overflow-hidden border border-camellia-forestLight">
+                            <!-- Dekoratif Botanik Arka Plan -->
+                            <div class="pointer-events-none absolute inset-0 botanical-pattern opacity-35"></div>
+                            <div class="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full bg-camellia-gold/20 blur-2xl"></div>
+
+                            <div class="relative space-y-6">
+                                <!-- Kart Üst Başlık ve İllüstrasyon -->
+                                <div class="flex items-center justify-between gap-4 pb-5 border-b border-white/10">
+                                    <div>
+                                        <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-camellia-gold">The Camellia Deneyimi</p>
+                                        <h2 class="font-serif text-2xl font-semibold text-camellia-cream mt-1">Günün Her Saati Sıcak Bir Mola</h2>
+                                    </div>
+                                    <!-- Minimalist Kahve Fincanı SVG İllüstrasyonu -->
+                                    <div class="w-14 h-14 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0">
+                                        <svg class="w-8 h-8 text-camellia-gold" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M12 8.5C12 6.8 13.5 6.2 13.5 4.5"/>
+                                            <path d="M17.5 8.5C17.5 6.8 19 6.2 19 4.5"/>
+                                            <path d="M7 13H24V21.5C24 25.6421 20.6421 29 16.5 29H14.5C10.3579 29 7 25.6421 7 21.5V13Z"/>
+                                            <path d="M24 15.5H26.5C28.433 15.5 30 17.067 30 19C30 20.933 28.433 22.5 26.5 22.5H24"/>
+                                            <path d="M6 32H25"/>
+                                        </svg>
+                                    </div>
+                                </div>
+
+                                <!-- 4 Ana Ayrıcalık Izgarası -->
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div class="p-4 rounded-2xl bg-white/[0.07] border border-white/10 backdrop-blur-sm">
+                                        <div class="w-9 h-9 rounded-xl bg-camellia-gold/20 text-camellia-gold flex items-center justify-center mb-2.5">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 18a3.75 3.75 0 00.495-7.467 5.99 5.99 0 00-1.925 3.546 5.974 5.974 0 01-2.133-1A3.75 3.75 0 0012 18z"/></svg>
+                                        </div>
+                                        <p class="font-semibold text-sm text-white">Şömine Keyfi</p>
+                                        <p class="text-xs text-camellia-cream/70 mt-0.5">Sıcacık kış akşamları</p>
+                                    </div>
+
+                                    <div class="p-4 rounded-2xl bg-white/[0.07] border border-white/10 backdrop-blur-sm">
+                                        <div class="w-9 h-9 rounded-xl bg-camellia-gold/20 text-camellia-gold flex items-center justify-center mb-2.5">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>
+                                        </div>
+                                        <p class="font-semibold text-sm text-white">Ferah Teras</p>
+                                        <p class="text-xs text-camellia-cream/70 mt-0.5">Açık hava oturma alanı</p>
+                                    </div>
+
+                                    <div class="p-4 rounded-2xl bg-white/[0.07] border border-white/10 backdrop-blur-sm">
+                                        <div class="w-9 h-9 rounded-xl bg-camellia-gold/20 text-camellia-gold flex items-center justify-center mb-2.5">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25"/></svg>
+                                        </div>
+                                        <p class="font-semibold text-sm text-white">Çalışma Dostu</p>
+                                        <p class="text-xs text-camellia-cream/70 mt-0.5">Laptop & huzurlu ortam</p>
+                                    </div>
+
+                                    <div class="p-4 rounded-2xl bg-white/[0.07] border border-white/10 backdrop-blur-sm">
+                                        <div class="w-9 h-9 rounded-xl bg-camellia-gold/20 text-camellia-gold flex items-center justify-center mb-2.5">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg>
+                                        </div>
+                                        <p class="font-semibold text-sm text-white">Ücretsiz Otopark</p>
+                                        <p class="text-xs text-camellia-cream/70 mt-0.5">Rahat & engelsiz ulaşım</p>
+                                    </div>
+                                </div>
+
+                                <!-- Canlı Çalışma Durumu Alt Satır -->
+                                <div class="flex items-center justify-between pt-4 border-t border-white/10 text-xs">
+                                    <div class="flex items-center gap-2">
+                                        <span id="status-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                                        <span id="status-text" class="font-semibold text-camellia-cream">Şu An Hizmetinizdeyiz</span>
+                                    </div>
+                                    <span class="font-mono text-camellia-gold font-bold">10:00 – 00:00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ETKİLEŞİMLİ DİJİTAL QR MENÜ BÖLÜMÜ -->
+        <section id="menu" class="py-16 lg:py-22 bg-camellia-sand/60 border-y border-camellia-sandBorder/80 scroll-mt-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <!-- Bölüm Başlığı ve Masa QR Önizleme Butonu -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+                    <div class="max-w-2xl">
+                        <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-camellia-goldDark mb-2">Lezzet Seçkimiz</span>
+                        <h2 class="font-serif font-semibold text-3xl sm:text-4xl text-camellia-forest">Dijital QR Menü</h2>
+                        <p class="mt-2.5 text-sm sm:text-base text-camellia-mocha">
+                            Taze çekilmiş özel kahvelerimizden ev yapımı tatlılarımıza kadar tüm seçkimizi kategorilere göre anında keşfedin.
+                        </p>
+                    </div>
+                    <button type="button" onclick="openQrModal()" class="inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-2xl bg-camellia-forest hover:bg-camellia-forestDeep text-camellia-cream font-semibold text-sm shadow-md transition-all shrink-0">
+                        <svg class="w-5 h-5 text-camellia-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 9.375v-4.5z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 6.75h.75v.75h-.75v-.75zM6.75 16.5h.75v.75h-.75v-.75zM16.5 6.75h.75v.75h-.75v-.75zM13.5 13.5h.75v.75h-.75v-.75zM13.5 19.5h.75v.75h-.75v-.75zM19.5 13.5h.75v.75h-.75v-.75zM19.5 19.5h.75v.75h-.75v-.75zM16.5 16.5h.75v.75h-.75v-.75z"/>
+                        </svg>
+                        <span>Masa QR Önizlemesi</span>
+                    </button>
+                </div>
+
+                <!-- Zarif Örnek Dijital QR Menü Bilgilendirme Şeridi -->
+                <div class="mb-7 rounded-2xl bg-camellia-cream border border-camellia-gold/40 px-4 sm:px-5 py-3.5 flex items-start sm:items-center gap-3 shadow-sm">
+                    <span class="w-8 h-8 rounded-xl bg-camellia-goldSoft text-camellia-goldDark flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/></svg>
+                    </span>
+                    <p class="text-xs sm:text-sm text-camellia-mocha leading-relaxed">
+                        <strong class="text-camellia-forest">Örnek Dijital QR Menü Taslağı</strong> — Ürünler ve fiyatlar işletmenizin güncel menüsüne göre saniyeler içinde güncellenebilir.
+                    </p>
+                </div>
+
+                <!-- Arama Kutusu ve Kategori Filtre Hapları -->
+                <div class="space-y-4 mb-8">
+                    <!-- Arama Girişi -->
+                    <div class="relative max-w-md">
+                        <svg class="w-5 h-5 text-camellia-mocha/60 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+                        </svg>
+                        <input
+                            id="menu-search"
+                            type="text"
+                            placeholder="Kahve, tatlı veya çay ara..."
+                            autocomplete="off"
+                            class="w-full pl-11 pr-10 py-3.5 rounded-2xl bg-camellia-cream border border-camellia-sandBorder focus:border-camellia-gold focus:ring-2 focus:ring-camellia-gold/25 outline-none text-sm font-medium text-camellia-espresso placeholder:text-camellia-mocha/55 transition-all shadow-sm"
+                        >
+                        <button id="clear-search-btn" type="button" onclick="clearMenuSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-camellia-mocha hover:text-camellia-forest hover:bg-camellia-sand" aria-label="Aramayı Temizle">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </button>
+                    </div>
+
+                    <!-- Kategori Hapları (Mobilde yatay kaydırılabilir) -->
+                    <div id="category-pills" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Menü Kategorileri">
+                        <!-- JS ile dinamik olarak doldurulur -->
+                    </div>
+                </div>
+
+                <!-- Sonuç Sayısı Bilgisi -->
+                <div class="flex items-center justify-between mb-5 text-xs font-semibold text-camellia-mocha">
+                    <span id="menu-count-label">20 lezzet listeleniyor</span>
+                    <span class="hidden sm:inline text-camellia-mocha/70">Tüm fiyatlar TL cinsindendir &bull; KDV dahildir</span>
+                </div>
+
+                <!-- Menü Kartları Izgarası -->
+                <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- JS ile render edilir -->
+                </div>
+
+                <!-- Arama Sonucu Bulunamadı Durumu -->
+                <div id="menu-empty" class="hidden text-center py-14 px-6 rounded-3xl bg-camellia-cream border border-camellia-sandBorder">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-camellia-sand text-camellia-goldDark flex items-center justify-center mb-4">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+                    </div>
+                    <h3 class="font-serif font-semibold text-xl text-camellia-forest">Aradığınız lezzet bulunamadı</h3>
+                    <p class="text-sm text-camellia-mocha mt-1.5">Farklı bir kelime deneyebilir veya tüm menüyü yeniden görüntüleyebilirsiniz.</p>
+                    <button type="button" onclick="resetMenuFilters()" class="mt-5 px-5 py-2.5 rounded-xl bg-camellia-forest text-camellia-cream text-sm font-semibold hover:bg-camellia-forestDeep transition-colors">
+                        Tüm Menüyü Göster
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 4. ATMOSFER & OLANAKLAR BÖLÜMÜ (BENTO IZGARASI) -->
+        <section id="atmosfer" class="py-16 lg:py-22 bg-camellia-cream scroll-mt-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mx-auto text-center mb-12">
+                    <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-camellia-goldDark mb-2">Mekan Ayrıcalıkları</span>
+                    <h2 class="font-serif font-semibold text-3xl sm:text-4xl text-camellia-forest">Atmosfer & Olanaklar</h2>
+                    <p class="mt-3 text-sm sm:text-base text-camellia-mocha">
+                        The Camellia Cafe, sadece iyi bir kahve için değil; sevdiklerinizle vakit geçirmek, çalışmak ve dinlenmek için özenle tasarlandı.
+                    </p>
+                </div>
+
+                <!-- Bento Izgarası (6 Gerçek Özellik) -->
+                <div class="grid grid-cols-1 md:grid-cols-6 gap-5">
+
+                    <!-- Bento 1 (Geniş Vurgulu): Şömine Sıcaklığı -->
+                    <article class="md:col-span-3 rounded-3xl bg-camellia-forest text-camellia-cream p-7 sm:p-8 relative overflow-hidden shadow-boutique flex flex-col justify-between min-h-[230px]">
+                        <div class="pointer-events-none absolute -bottom-10 -right-10 w-44 h-44 rounded-full bg-camellia-gold/25 blur-2xl"></div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-camellia-gold/20 text-camellia-gold flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 18a3.75 3.75 0 00.495-7.467 5.99 5.99 0 00-1.925 3.546 5.974 5.974 0 01-2.133-1A3.75 3.75 0 0012 18z"/></svg>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-white/10 text-camellia-gold text-xs font-semibold">İmza Atmosfer</span>
+                        </div>
+                        <div class="relative">
+                            <h3 class="font-serif font-semibold text-2xl text-white">Şömine Sıcaklığı</h3>
+                            <p class="mt-2 text-sm text-camellia-cream/80 leading-relaxed">
+                                Niğde'nin serin akşamlarında çıtırdayan şömine başında sıcak latte veya demleme kış çayınızla huzurlu, samimi bir ortam.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Bento 2 (Geniş Vurgulu): Teras & Açık Alan -->
+                    <article class="md:col-span-3 rounded-3xl bg-camellia-sand border border-camellia-sandBorder p-7 sm:p-8 relative overflow-hidden shadow-card flex flex-col justify-between min-h-[230px]">
+                        <div class="pointer-events-none absolute -top-12 -right-12 w-40 h-40 rounded-full bg-camellia-gold/20 blur-2xl"></div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-camellia-forest text-camellia-gold flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-camellia-cream border border-camellia-sandBorder text-camellia-forest text-xs font-bold">Açık Hava</span>
+                        </div>
+                        <div class="relative">
+                            <h3 class="font-serif font-semibold text-2xl text-camellia-forest">Teras & Açık Alan</h3>
+                            <p class="mt-2 text-sm text-camellia-mocha leading-relaxed">
+                                Ferah oturma düzeni ve yeşilliklerle çevrili açık hava terasımızda gün ışığının ve serin akşam esintisinin tadını çıkarın.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Bento 3: Laptop & Çalışma Dostu -->
+                    <article class="md:col-span-2 rounded-3xl bg-white border border-camellia-sandBorder/90 p-6 shadow-card hover:shadow-boutique transition-shadow">
+                        <div class="w-11 h-11 rounded-2xl bg-camellia-sand text-camellia-forest flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25"/></svg>
+                        </div>
+                        <h3 class="font-serif font-semibold text-xl text-camellia-forest">Laptop & Çalışma Dostu</h3>
+                        <p class="mt-2 text-sm text-camellia-mocha leading-relaxed">
+                            Geniş masalar, sakin müzik seçkisi ve konforlu oturma alanlarıyla uzaktan çalışma ve ders çalışmak için ideal ortam.
+                        </p>
+                    </article>
+
+                    <!-- Bento 4: Ücretsiz Otopark -->
+                    <article class="md:col-span-2 rounded-3xl bg-white border border-camellia-sandBorder/90 p-6 shadow-card hover:shadow-boutique transition-shadow">
+                        <div class="w-11 h-11 rounded-2xl bg-camellia-sand text-camellia-goldDark flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg>
+                        </div>
+                        <h3 class="font-serif font-semibold text-xl text-camellia-forest">Ücretsiz Otopark</h3>
+                        <p class="mt-2 text-sm text-camellia-mocha leading-relaxed">
+                            Park yeri arama derdi olmadan aracınızı ücretsiz olarak park edip keyifli kahve molanıza hemen başlayabilirsiniz.
+                        </p>
+                    </article>
+
+                    <!-- Bento 5: Aile ve Grup Dostu -->
+                    <article class="md:col-span-2 rounded-3xl bg-white border border-camellia-sandBorder/90 p-6 shadow-card hover:shadow-boutique transition-shadow">
+                        <div class="w-11 h-11 rounded-2xl bg-camellia-sand text-camellia-forest flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/></svg>
+                        </div>
+                        <h3 class="font-serif font-semibold text-xl text-camellia-forest">Aile ve Grup Dostu</h3>
+                        <p class="mt-2 text-sm text-camellia-mocha leading-relaxed">
+                            Hem baş başa sohbetler hem de kalabalık arkadaş ve aile buluşmaları için önceden masa rezervasyonu imkanı.
+                        </p>
+                    </article>
+
+                    <!-- Bento 6 (Tam Genişlik İnce Şerit): Engelli Erişimine Uygun -->
+                    <article class="md:col-span-6 rounded-3xl bg-camellia-sand/80 border border-camellia-sandBorder p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-camellia-cream border border-camellia-sandBorder text-camellia-forest flex items-center justify-center shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="font-serif font-semibold text-lg sm:text-xl text-camellia-forest">Engelli Erişimine Uygun Tasarım</h3>
+                                <p class="text-sm text-camellia-mocha mt-0.5">
+                                    Tekerlekli sandalye ve bebek arabası erişimine tam uyumlu giriş ve ferah iç mekan düzeni ile tüm misafirlerimizi rahatça ağırlıyoruz.
+                                </p>
+                            </div>
+                        </div>
+                        <a href="#rezervasyon" class="inline-flex items-center gap-1.5 text-sm font-bold text-camellia-forest hover:text-camellia-goldDark transition-colors shrink-0">
+                            <span>Masanızı Ayırtın</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                        </a>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. ETKİLEŞİMLİ WHATSAPP MASA REZERVASYON BÖLÜMÜ -->
+        <section id="rezervasyon" class="py-16 lg:py-22 bg-camellia-forest text-camellia-cream relative overflow-hidden scroll-mt-20">
+            <div class="pointer-events-none absolute inset-0 botanical-pattern opacity-25"></div>
+            <div class="pointer-events-none absolute -top-24 left-1/3 w-96 h-96 rounded-full bg-camellia-gold/15 blur-3xl"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+                    <!-- Sol Tanıtım Alanı -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <span class="inline-block px-3.5 py-1.5 rounded-full bg-white/10 text-camellia-gold font-bold text-xs uppercase tracking-[0.18em]">Hızlı Masa Rezervasyonu</span>
+                        <h2 class="font-serif font-semibold text-3xl sm:text-4xl text-white leading-tight">
+                            Şömine Yanı veya Teras Masanızı Şimdiden Ayırtın
+                        </h2>
+                        <p class="text-sm sm:text-base text-camellia-cream/80 leading-relaxed">
+                            Özellikle akşam saatleri ve hafta sonları için en sevdiğiniz köşeyi kaçırmayın. Formu doldurduğunuzda rezervasyon özetiniz doğrudan <strong>The Camellia Cafe</strong> WhatsApp hattına iletilir.
+                        </p>
+
+                        <!-- Doğrudan Arama Kutusu -->
+                        <div class="p-5 rounded-2xl bg-white/[0.07] border border-white/15 space-y-3">
+                            <p class="text-xs font-bold uppercase tracking-wider text-camellia-gold">Kalabalık Grup & Özel Kutlamalar</p>
+                            <p class="text-sm text-camellia-cream/85 leading-relaxed">
+                                Doğum günü, özel davet veya 12+ kişilik grup organizasyonları için doğrudan telefonla da ulaşabilirsiniz.
+                            </p>
+                            <a href="tel:+905335813699" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-camellia-gold hover:bg-camellia-goldDark text-camellia-forestDeep font-bold text-sm transition-colors">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+                                <span>0533 581 36 99</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Sağ Etkileşimli Form Kartı -->
+                    <div class="lg:col-span-7">
+                        <form id="reservation-form" novalidate class="bg-camellia-cream text-camellia-espresso rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5">
+                            <div class="border-b border-camellia-sandBorder pb-4">
+                                <h3 class="font-serif font-semibold text-2xl text-camellia-forest">Masa Rezervasyon Formu</h3>
+                                <p class="text-xs text-camellia-mocha mt-1">Bilgileriniz WhatsApp mesajı olarak otomatik hazırlanır.</p>
+                            </div>
+
+                            <!-- Ad Soyad & Kişi Sayısı -->
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+                                <div class="sm:col-span-7">
+                                    <label for="res-name" class="block text-sm font-bold text-camellia-forest mb-1.5">Adınız Soyadınız <span class="text-camellia-goldDark">*</span></label>
+                                    <input id="res-name" type="text" required placeholder="Örn: Zeynep Kaya" class="w-full px-4 py-3 rounded-xl bg-white border border-camellia-sandBorder focus:border-camellia-gold focus:ring-2 focus:ring-camellia-gold/25 outline-none text-sm font-medium transition-all">
+                                    <p id="res-name-error" class="hidden mt-1.5 text-xs font-semibold text-rose-700">Lütfen adınızı ve soyadınızı yazınız.</p>
+                                </div>
+
+                                <div class="sm:col-span-5">
+                                    <label for="res-guests" class="block text-sm font-bold text-camellia-forest mb-1.5">Kişi Sayısı</label>
+                                    <select id="res-guests" class="w-full px-4 py-3 rounded-xl bg-white border border-camellia-sandBorder focus:border-camellia-gold focus:ring-2 focus:ring-camellia-gold/25 outline-none text-sm font-semibold text-camellia-espresso transition-all">
+                                        <option value="1 Kişi">1 Kişi</option>
+                                        <option value="2 Kişi" selected>2 Kişi</option>
+                                        <option value="3 Kişi">3 Kişi</option>
+                                        <option value="4 Kişi">4 Kişi</option>
+                                        <option value="5 Kişi">5 Kişi</option>
+                                        <option value="6 Kişi">6 Kişi</option>
+                                        <option value="7-8 Kişi">7 – 8 Kişi</option>
+                                        <option value="9-11 Kişi">9 – 11 Kişi</option>
+                                        <option value="12+ Kişi (Grup)">12+ Kişi (Grup)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Tarih & Saat -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="res-date" class="block text-sm font-bold text-camellia-forest mb-1.5">Tarih <span class="text-camellia-goldDark">*</span></label>
+                                    <input id="res-date" type="date" required class="w-full px-4 py-3 rounded-xl bg-white border border-camellia-sandBorder focus:border-camellia-gold focus:ring-2 focus:ring-camellia-gold/25 outline-none text-sm font-medium transition-all">
+                                </div>
+                                <div>
+                                    <label for="res-time" class="block text-sm font-bold text-camellia-forest mb-1.5">Saat <span class="text-camellia-goldDark">*</span></label>
+                                    <select id="res-time" class="w-full px-4 py-3 rounded-xl bg-white border border-camellia-sandBorder focus:border-camellia-gold focus:ring-2 focus:ring-camellia-gold/25 outline-none text-sm font-semibold text-camellia-espresso transition-all">
+                                        <option value="10:30">10:30</option>
+                                        <option value="11:30">11:30</option>
+                                        <option value="13:00">13:00</option>
+                                        <option value="14:30">14:30</option>
+                                        <option value="16:00">16:00</option>
+                                        <option value="17:30">17:30</option>
+                                        <option value="19:00" selected>19:00</option>
+                                        <option value="20:00">20:00</option>
+                                        <option value="21:00">21:00</option>
+                                        <option value="22:00">22:00</option>
+                                        <option value="23:00">23:00</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Oturma Alanı Tercihi (Etkileşimli Haplar) -->
+                            <div>
+                                <span class="block text-sm font-bold text-camellia-forest mb-2">Oturma Alanı Tercihi</span>
+                                <input type="hidden" id="res-seating" value="Şömine Yanı">
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" role="group" aria-label="Oturma Alanı Tercihi">
+                                    <button type="button" data-seat="Şömine Yanı" class="seat-pill px-3 py-2.5 rounded-xl border-2 border-camellia-forest bg-camellia-forest text-camellia-cream font-bold text-xs sm:text-sm transition-all">Şömine Yanı</button>
+                                    <button type="button" data-seat="Teras / Açık Alan" class="seat-pill px-3 py-2.5 rounded-xl border border-camellia-sandBorder bg-white text-camellia-mocha hover:border-camellia-gold font-semibold text-xs sm:text-sm transition-all">Teras / Açık Alan</button>
+                                    <button type="button" data-seat="İç Mekan" class="seat-pill px-3 py-2.5 rounded-xl border border-camellia-sandBorder bg-white text-camellia-mocha hover:border-camellia-gold font-semibold text-xs sm:text-sm transition-all">İç Mekan</button>
+                                    <button type="button" data-seat="Fark Etmez" class="seat-pill px-3 py-2.5 rounded-xl border border-camellia-sandBorder bg-white text-camellia-mocha hover:border-camellia-gold font-semibold text-xs sm:text-sm transition-all">Fark Etmez</button>
+                                </div>
+                            </div>
+
+                            <!-- İsteğe Bağlı Not -->
+                            <div>
+                                <label for="res-note" class="block text-sm font-bold text-camellia-forest mb-1.5">Özel Not <span class="font-normal text-camellia-mocha/70">(İsteğe bağlı)</span></label>
+                                <textarea id="res-note" rows="2" placeholder="Örn: Laptop ile çalışacağım prize yakın masa veya küçük bir kutlama..." class="w-full px-4 py-3 rounded-xl bg-white border border-camellia-sandBorder focus:border-camellia-gold focus:ring-2 focus:ring-camellia-gold/25 outline-none text-sm resize-none transition-all"></textarea>
+                            </div>
+
+                            <!-- Gönder & Kopyala Butonları -->
+                            <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                                <button type="submit" class="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-camellia-forest hover:bg-camellia-forestDeep text-camellia-cream font-bold text-sm sm:text-base shadow-lg transition-all">
+                                    <svg class="w-5 h-5 text-camellia-gold" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M12.031 2C6.506 2 2.012 6.494 2.012 12.019c0 1.766.461 3.49 1.337 5.012L2 22l5.106-1.339a9.97 9.97 0 004.925 1.293h.004c5.524 0 10.018-4.494 10.018-10.019C22.053 6.41 17.555 2 12.031 2zm5.822 14.234c-.246.693-1.434 1.326-1.979 1.406-.498.074-1.148.105-1.855-.12-.43-.137-.983-.32-1.694-.627-2.98-1.287-4.926-4.294-5.075-4.493-.149-.199-1.21-1.611-1.21-3.074 0-1.463.765-2.182 1.037-2.48.272-.298.594-.372.792-.372.198 0 .396.002.569.01.183.009.428-.07.67.512.248.595.842 2.056.916 2.205.074.149.124.323.025.521-.099.199-.149.323-.297.496-.149.174-.313.388-.446.521-.149.148-.304.31-.13.608.173.298.771 1.272 1.656 2.061 1.139 1.015 2.099 1.33 2.397 1.479.297.149.471.124.644-.074.173-.199.743-.868.941-1.166.198-.298.396-.248.669-.149.272.099 1.733.818 2.03.967.297.149.495.223.569.347.074.124.074.719-.172 1.412z"/>
+                                    </svg>
+                                    <span>WhatsApp ile Rezervasyon Gönder</span>
+                                </button>
+                                <button type="button" onclick="copyReservationMessage()" class="inline-flex items-center justify-center gap-2 px-5 py-4 rounded-2xl bg-camellia-sand hover:bg-camellia-sandBorder text-camellia-forest font-bold text-sm transition-colors">
+                                    <span>Metni Kopyala</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. İLETİŞİM & KONUM BÖLÜMÜ -->
+        <section id="iletisim" class="py-16 lg:py-22 bg-camellia-cream scroll-mt-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mx-auto text-center mb-12">
+                    <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-camellia-goldDark mb-2">Bizi Ziyaret Edin</span>
+                    <h2 class="font-serif font-semibold text-3xl sm:text-4xl text-camellia-forest">İletişim & Konum</h2>
+                    <p class="mt-3 text-sm sm:text-base text-camellia-mocha">
+                        Alparslan Türkeş Bulvarı üzerindeki sıcak mekanımıza kolayca ulaşabilir, ücretsiz otoparkımızdan faydalanabilirsiniz.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                    <!-- Sol Bilgi Kartları -->
+                    <div class="lg:col-span-5 flex flex-col justify-between gap-4">
+                        <!-- Adres Kartı -->
+                        <div class="p-6 rounded-3xl bg-camellia-sand/75 border border-camellia-sandBorder space-y-4">
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-11 h-11 rounded-2xl bg-camellia-forest text-camellia-gold flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-serif font-semibold text-lg text-camellia-forest">Adresimiz</h3>
+                                    <p class="text-sm text-camellia-mocha mt-1 leading-relaxed">
+                                        Aşağı Kayabaşı Mah., Alparslan Türkeş Bulvarı, Saraç Sk., 51200 Niğde
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-2.5 pt-1">
+                                <a href="https://www.google.com/maps/search/?api=1&query=The+Camellia+Cafe+Nigde" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-camellia-forest hover:bg-camellia-forestDeep text-camellia-cream font-semibold text-xs sm:text-sm transition-colors">
+                                    <svg class="w-4 h-4 text-camellia-gold shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z"/></svg>
+                                    <span>Google Haritalar'da Yol Tarifi Al</span>
+                                </a>
+                                <button type="button" onclick="copyCafeAddress()" class="px-3.5 py-3 rounded-xl bg-camellia-cream border border-camellia-sandBorder hover:bg-white text-camellia-forest font-bold text-xs transition-colors">
+                                    Kopyala
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Çalışma Saatleri Kartı -->
+                        <div class="p-6 rounded-3xl bg-camellia-sand/75 border border-camellia-sandBorder">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="font-serif font-semibold text-lg text-camellia-forest">Çalışma Saatleri</h3>
+                                <span id="hours-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-camellia-forest text-camellia-gold text-xs font-bold">
+                                    Her Gün Açık
+                                </span>
+                            </div>
+                            <div class="flex items-center justify-between text-sm py-2.5 border-b border-camellia-sandBorder">
+                                <span class="text-camellia-mocha font-medium">Pazartesi – Pazar</span>
+                                <span class="font-bold text-camellia-forest">10:00 – 00:00</span>
+                            </div>
+                            <p class="text-xs text-camellia-mocha/80 mt-2.5">
+                                Haftanın her günü sabah kahvesinden gece yarısına kadar hizmetinizdeyiz.
+                            </p>
+                        </div>
+
+                        <!-- Doğrudan Arama ve WhatsApp Kartları -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <a href="tel:+905335813699" class="p-4 rounded-2xl bg-white hover:bg-camellia-forest text-camellia-forest hover:text-camellia-cream border border-camellia-sandBorder transition-all flex items-center gap-3 group shadow-sm">
+                                <div class="w-10 h-10 rounded-xl bg-camellia-sand text-camellia-forest flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+                                </div>
+                                <div>
+                                    <span class="block text-[11px] font-semibold opacity-75">Telefon</span>
+                                    <span class="block font-bold text-sm">0533 581 36 99</span>
+                                </div>
+                            </a>
+                            <a href="https://wa.me/905335813699?text=Merhaba%20The%20Camellia%20Cafe%2C%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-camellia-forest hover:bg-camellia-forestDeep text-camellia-cream border border-camellia-forest transition-all flex items-center gap-3 shadow-sm">
+                                <div class="w-10 h-10 rounded-xl bg-white/10 text-camellia-gold flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 2C6.506 2 2.012 6.494 2.012 12.019c0 1.766.461 3.49 1.337 5.012L2 22l5.106-1.339a9.97 9.97 0 004.925 1.293h.004c5.524 0 10.018-4.494 10.018-10.019C22.053 6.41 17.555 2 12.031 2zm5.822 14.234c-.246.693-1.434 1.326-1.979 1.406-.498.074-1.148.105-1.855-.12-.43-.137-.983-.32-1.694-.627-2.98-1.287-4.926-4.294-5.075-4.493-.149-.199-1.21-1.611-1.21-3.074 0-1.463.765-2.182 1.037-2.48.272-.298.594-.372.792-.372.198 0 .396.002.569.01.183.009.428-.07.67.512.248.595.842 2.056.916 2.205.074.149.124.323.025.521-.099.199-.149.323-.297.496-.149.174-.313.388-.446.521-.149.148-.304.31-.13.608.173.298.771 1.272 1.656 2.061 1.139 1.015 2.099 1.33 2.397 1.479.297.149.471.124.644-.074.173-.199.743-.868.941-1.166.198-.298.396-.248.669-.149.272.099 1.733.818 2.03.967.297.149.495.223.569.347.074.124.074.719-.172 1.412z"/></svg>
+                                </div>
+                                <div>
+                                    <span class="block text-[11px] font-semibold text-camellia-cream/75">WhatsApp</span>
+                                    <span class="block font-bold text-sm">Hızlı Mesaj Yaz</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Sağ Gömülü Harita -->
+                    <div class="lg:col-span-7">
+                        <div class="w-full h-80 sm:h-96 lg:h-full min-h-[360px] rounded-3xl overflow-hidden border border-camellia-sandBorder shadow-card bg-camellia-sand">
+                            <iframe
+                                title="The Camellia Cafe Niğde Konumu"
+                                src="https://maps.google.com/maps?q=The+Camellia+Cafe+Ni%C4%9Fde&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                                class="w-full h-full border-0"
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 7. FOOTER (KOYU BOTANİK YEŞİL ALT BİLGİ) -->
+    <footer class="bg-camellia-forestDeep text-camellia-cream/85 pt-14 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/10">
+                <!-- Marka Özeti -->
+                <div class="md:col-span-5 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-camellia-forest border border-camellia-gold/40 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-camellia-gold" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                                <path d="M18 6C15.5 9.8 14.8 13.5 18 17.5C21.2 13.5 20.5 9.8 18 6Z" fill="currentColor"/>
+                                <path d="M29.2 14.2C24.8 13.5 21.1 14.3 18.5 18.2C23.1 19.6 26.7 17.9 29.2 14.2Z" fill="currentColor" opacity="0.85"/>
+                                <path d="M6.8 14.2C11.2 13.5 14.9 14.3 17.5 18.2C12.9 19.6 9.3 17.9 6.8 14.2Z" fill="currentColor" opacity="0.85"/>
+                                <circle cx="18" cy="18.2" r="2.1" fill="#FBF8F2"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="block font-serif font-bold text-lg text-white">The Camellia Cafe</span>
+                            <span class="block text-[11px] uppercase tracking-[0.18em] text-camellia-gold">Niğde Butik Kahve Evi</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-camellia-cream/70 leading-relaxed max-w-sm">
+                        Şömine sıcaklığı, ferah terası, nitelikli kahveleri ve taze tatlılarıyla Niğde'de keyifli anların buluşma noktası.
+                    </p>
+                </div>
+
+                <!-- Hızlı Linkler -->
+                <div class="md:col-span-3 space-y-3">
+                    <h4 class="font-serif font-semibold text-white text-base">Keşfet</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#menu" class="hover:text-camellia-gold transition-colors">Dijital QR Menü</a></li>
+                        <li><a href="#atmosfer" class="hover:text-camellia-gold transition-colors">Atmosfer & Olanaklar</a></li>
+                        <li><a href="#rezervasyon" class="hover:text-camellia-gold transition-colors">Masa Rezervasyonu</a></li>
+                        <li><a href="#iletisim" class="hover:text-camellia-gold transition-colors">İletişim & Konum</a></li>
+                    </ul>
+                </div>
+
+                <!-- İletişim -->
+                <div class="md:col-span-4 space-y-2.5 text-sm">
+                    <h4 class="font-serif font-semibold text-white text-base">İletişim</h4>
+                    <p class="text-camellia-cream/75 leading-relaxed">
+                        Aşağı Kayabaşı Mah., Alparslan Türkeş Bulvarı,<br>
+                        Saraç Sk., 51200 Niğde
+                    </p>
+                    <p class="font-semibold text-white">
+                        Telefon: <a href="tel:+905335813699" class="text-camellia-gold hover:underline">0533 581 36 99</a>
+                    </p>
+                    <p class="text-xs text-camellia-cream/65">Her Gün 10:00 – 00:00 &bull; Ücretsiz Otopark</p>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-camellia-cream/60">
+                <p>&copy; <span id="footer-year">2026</span> The Camellia Cafe Niğde. Tüm hakları saklıdır.</p>
+                <p>4.3 ★ Google Değerlendirmesi &bull; 232+ Misafir Yorumu</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 8. MOBİL YAPIŞKAN ALT BAR (SADECE KÜÇÜK EKRANLARDA GÖRÜNÜR) -->
+    <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-camellia-cream/95 backdrop-blur-md border-t border-camellia-sandBorder px-3 py-2.5 shadow-2xl">
+        <div class="grid grid-cols-3 gap-2">
+            <a href="#menu" class="flex flex-col items-center justify-center gap-1 py-2 px-2 rounded-xl bg-camellia-sand text-camellia-forest font-bold text-[11px] active:scale-95 transition-transform">
+                <svg class="w-4 h-4 text-camellia-goldDark" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+                <span>QR Menü</span>
+            </a>
+            <a href="tel:+905335813699" class="flex flex-col items-center justify-center gap-1 py-2 px-2 rounded-xl bg-white border border-camellia-sandBorder text-camellia-forest font-bold text-[11px] active:scale-95 transition-transform">
+                <svg class="w-4 h-4 text-camellia-forest" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+                <span>Hemen Ara</span>
+            </a>
+            <a href="https://wa.me/905335813699?text=Merhaba%20The%20Camellia%20Cafe%2C%20masa%20rezervasyonu%20yapmak%20istiyorum." target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center gap-1 py-2 px-2 rounded-xl bg-camellia-forest text-camellia-cream font-bold text-[11px] active:scale-95 transition-transform shadow-sm">
+                <svg class="w-4 h-4 text-camellia-gold" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 2C6.506 2 2.012 6.494 2.012 12.019c0 1.766.461 3.49 1.337 5.012L2 22l5.106-1.339a9.97 9.97 0 004.925 1.293h.004c5.524 0 10.018-4.494 10.018-10.019C22.053 6.41 17.555 2 12.031 2zm5.822 14.234c-.246.693-1.434 1.326-1.979 1.406-.498.074-1.148.105-1.855-.12-.43-.137-.983-.32-1.694-.627-2.98-1.287-4.926-4.294-5.075-4.493-.149-.199-1.21-1.611-1.21-3.074 0-1.463.765-2.182 1.037-2.48.272-.298.594-.372.792-.372.198 0 .396.002.569.01.183.009.428-.07.67.512.248.595.842 2.056.916 2.205.074.149.124.323.025.521-.099.199-.149.323-.297.496-.149.174-.313.388-.446.521-.149.148-.304.31-.13.608.173.298.771 1.272 1.656 2.061 1.139 1.015 2.099 1.33 2.397 1.479.297.149.471.124.644-.074.173-.199.743-.868.941-1.166.198-.298.396-.248.669-.149.272.099 1.733.818 2.03.967.297.149.495.223.569.347.074.124.074.719-.172 1.412z"/></svg>
+                <span>WhatsApp</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- MASA QR STANDI ÖNİZLEME MODALI -->
+    <div id="qr-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-camellia-forestDeep/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+        <div class="relative w-full max-w-md rounded-[2rem] bg-camellia-cream border border-camellia-gold/40 shadow-2xl overflow-hidden">
+            <!-- Kapat Butonu -->
+            <button type="button" onclick="closeQrModal()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors" aria-label="Önizlemeyi Kapat">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+
+            <!-- Masaüstü Stand Görünümü (Üst Koyu Yeşil Başlık) -->
+            <div class="bg-camellia-forest text-center px-6 pt-8 pb-6 relative overflow-hidden">
+                <div class="pointer-events-none absolute inset-0 botanical-pattern opacity-30"></div>
+                <div class="relative">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-camellia-gold text-[10px] font-bold uppercase tracking-[0.22em] mb-2">Masa Standı Tasarımı</span>
+                    <h3 id="qr-modal-title" class="font-serif font-bold text-2xl text-white">The Camellia Cafe</h3>
+                    <p class="text-xs text-camellia-cream/75 mt-1">Dijital QR Menü &bull; Niğde</p>
+                </div>
+            </div>
+
+            <!-- QR Kod Gövdesi -->
+            <div class="p-6 sm:p-7 text-center space-y-5">
+                <div class="mx-auto w-52 h-52 p-4 rounded-3xl bg-white border-2 border-camellia-gold/50 shadow-card flex items-center justify-center">
+                    <!-- Temiz, Net Vektörel QR Kod Grafiği (Harici bağımlılık olmadan anında yüklenir) -->
+                    <svg class="w-full h-full text-camellia-forest" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Örnek Dijital QR Kod">
+                        <!-- Sol üst bulucu kare -->
+                        <rect x="6" y="6" width="32" height="32" rx="4" stroke="currentColor" stroke-width="5"/>
+                        <rect x="15" y="15" width="14" height="14" rx="2" fill="currentColor"/>
+                        <!-- Sağ üst bulucu kare -->
+                        <rect x="82" y="6" width="32" height="32" rx="4" stroke="currentColor" stroke-width="5"/>
+                        <rect x="91" y="15" width="14" height="14" rx="2" fill="currentColor"/>
+                        <!-- Sol alt bulucu kare -->
+                        <rect x="6" y="82" width="32" height="32" rx="4" stroke="currentColor" stroke-width="5"/>
+                        <rect x="15" y="91" width="14" height="14" rx="2" fill="currentColor"/>
+                        <!-- QR veri modülleri -->
+                        <rect x="46" y="8" width="8" height="8" rx="1.5" fill="currentColor"/>
+                        <rect x="60" y="8" width="8" height="8" rx="1.5" fill="currentColor"/>
+                        <rect x="46" y="22" width="14" height="8" rx="1.5" fill="currentColor"/>
+                        <rect x="66" y="22" width="8" height="14" rx="1.5" fill="currentColor"/>
+                        <rect x="8" y="46" width="8" height="14" rx="1.5" fill="currentColor"/>
+                        <rect x="22" y="46" width="14" height="8" rx="1.5" fill="currentColor"/>
+                        <rect x="22" y="60" width="8" height="14" rx="1.5" fill="currentColor"/>
+                        <rect x="8" y="66" width="8" height="8" rx="1.5" fill="currentColor"/>
+                        <rect x="82" y="46" width="14" height="8" rx="1.5" fill="currentColor"/>
+                        <rect x="104" y="46" width="10" height="8" rx="1.5" fill="currentColor"/>
+                        <rect x="88" y="60" width="8" height="14" rx="1.5" fill="currentColor"/>
+                        <rect x="102" y="60" width="12" height="12" rx="1.5" fill="currentColor"/>
+                        <rect x="46" y="84" width="14" height="8" rx="1.5" fill="currentColor"/>
+                        <rect x="66" y="84" width="8" height="16" rx="1.5" fill="currentColor"/>
+                        <rect x="46" y="100" width="8" height="14" rx="1.5" fill="currentColor"/>
+                        <rect x="60" y="106" width="14" height="8" rx="1.5" fill="currentColor"/>
+                        <rect x="82" y="84" width="12" height="12" rx="1.5" fill="currentColor"/>
+                        <rect x="102" y="84" width="12" height="8" rx="1.5" fill="currentColor"/>
+                        <rect x="84" y="104" width="8" height="10" rx="1.5" fill="currentColor"/>
+                        <rect x="98" y="98" width="16" height="16" rx="2.5" fill="currentColor"/>
+                        <!-- Merkez Altın Kamelya Rozeti -->
+                        <rect x="44" y="44" width="32" height="32" rx="8" fill="#FBF8F2" stroke="#C59352" stroke-width="2.5"/>
+                        <path d="M60 50C58.2 52.8 57.8 55.5 60 58.2C62.2 55.5 61.8 52.8 60 50Z" fill="#C59352"/>
+                        <path d="M68 56.2C64.8 55.6 62.2 56.2 60.4 58.8C63.6 59.8 66.2 58.6 68 56.2Z" fill="#183428"/>
+                        <path d="M52 56.2C55.2 55.6 57.8 56.2 59.6 58.8C56.4 59.8 53.8 58.6 52 56.2Z" fill="#183428"/>
+                        <path d="M65.2 65.5C64.4 62.4 62.6 60.4 60.1 59.8C60.4 63 62.2 64.8 65.2 65.5Z" fill="#C59352"/>
+                        <path d="M54.8 65.5C55.6 62.4 57.4 60.4 59.9 59.8C59.6 63 57.8 64.8 54.8 65.5Z" fill="#C59352"/>
+                        <circle cx="60" cy="59.4" r="1.8" fill="#FBF8F2"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <p class="font-serif font-bold text-xl text-camellia-forest">Masadan Okut, Anında İncele</p>
+                    <p class="text-xs sm:text-sm text-camellia-mocha mt-1.5 leading-relaxed">
+                        Baskı ve matbaa maliyeti olmadan tüm masalarınıza özel QR pleksi veya ahşap standlarla anında güncel menü deneyimi sunun.
+                    </p>
+                </div>
+
+                <div class="flex items-center justify-center gap-2 text-[11px] font-bold uppercase tracking-widest text-camellia-goldDark bg-camellia-sand py-2 px-4 rounded-xl">
+                    <span>MASA 04</span>
+                    <span>&bull;</span>
+                    <span>ÜCRETSİZ WI-FI</span>
+                    <span>&bull;</span>
+                    <span>THE CAMELLIA</span>
+                </div>
+
+                <button type="button" onclick="closeQrModal()" class="w-full py-3.5 rounded-xl bg-camellia-forest hover:bg-camellia-forestDeep text-camellia-cream font-bold text-sm transition-colors">
+                    Önizlemeyi Kapat
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ETKİLEŞİMLİ UYGULAMA JAVASCRIPT KODLARI -->
+    <script>
+        // Sabit İşletme Bilgileri
+        const CAFE_WHATSAPP = '905335813699';
+        const CAFE_ADDRESS = 'Aşağı Kayabaşı Mah., Alparslan Türkeş Bulvarı, Saraç Sk., 51200 Niğde';
+
+        // Menü Kategorileri
+        const CATEGORIES = [
+            'Tümü',
+            'Özel Kahveler',
+            'Soğuk İçecekler',
+            'Çay Seçkisi',
+            'Tatlılar',
+            'Atıştırmalıklar'
+        ];
+
+        // 20 Seçkin Butik Kafe Menü Ürünü
+        const MENU_ITEMS = [
+            // Özel Kahveler
+            {
+                id: 1,
+                name: 'Camellia Signature Latte',
+                category: 'Özel Kahveler',
+                price: 155,
+                badge: 'Barista Önerisi',
+                description: 'Çift shot nitelikli espresso, kadifemsi süt kreması, hafif karamel ve vanilya notalarıyla mekanımıza özel imza lezzet.'
+            },
+            {
+                id: 2,
+                name: 'Flat White',
+                category: 'Özel Kahveler',
+                price: 135,
+                badge: 'En Çok Tercih Edilen',
+                description: 'Yoğun ristretto espresso ve ince mikro köpüklü sıcak sütün dengeli uyumu.'
+            },
+            {
+                id: 3,
+                name: 'Cortado',
+                category: 'Özel Kahveler',
+                price: 125,
+                badge: null,
+                description: 'Eşit oranda taze çekilmiş espresso ve sıcak sütün yumuşak, aromatik buluşması.'
+            },
+            {
+                id: 4,
+                name: 'Geleneksel Türk Kahvesi',
+                category: 'Özel Kahveler',
+                price: 95,
+                badge: 'Taze',
+                description: 'Taze kavrulmuş orta kavrum çekirdeklerden bol köpüklü pişirilir, lokum ve su eşliğinde servis edilir.'
+            },
+            {
+                id: 5,
+                name: 'Salted Caramel Macchiato',
+                category: 'Özel Kahveler',
+                price: 145,
+                badge: null,
+                description: 'Sıcak süt köpüğü üzerine dökülen espresso ve ev yapımı hafif tuzlu karamel sos.'
+            },
+
+            // Soğuk İçecekler
+            {
+                id: 6,
+                name: 'Ice Caramel Macchiato',
+                category: 'Soğuk İçecekler',
+                price: 155,
+                badge: 'En Çok Tercih Edilen',
+                description: 'Bol buzlu soğuk süt, yoğun espresso katmanı ve karamel sosun ferahlatıcı dengesi.'
+            },
+            {
+                id: 7,
+                name: 'Berry Hibiscus Cooler',
+                category: 'Soğuk İçecekler',
+                price: 140,
+                badge: 'Barista Önerisi',
+                description: 'Demlenmiş hibiskus çiçeği, böğürtlen ve frenk üzümü özleriyle hazırlanan serinletici botanik içecek.'
+            },
+            {
+                id: 8,
+                name: 'Cold Brew',
+                category: 'Soğuk İçecekler',
+                price: 145,
+                badge: null,
+                description: '16 saat soğuk suda yavaş demlenmiş, düşük asiditeli ve çikolata notalı berrak soğuk kahve.'
+            },
+            {
+                id: 9,
+                name: 'Ev Yapımı Naneli Limonata',
+                category: 'Soğuk İçecekler',
+                price: 120,
+                badge: 'Taze',
+                description: 'Günlük sıkılan taze limon, bahçe nanesi yaprakları ve dengeli şeker oranıyla ferah klasik.'
+            },
+
+            // Çay Seçkisi
+            {
+                id: 10,
+                name: 'Yaseminli Beyaz Çay',
+                category: 'Çay Seçkisi',
+                price: 115,
+                badge: 'Barista Önerisi',
+                description: 'Yasemin tomurcuklarıyla harmanlanmış, hafif çiçeksi aromalı demleme beyaz çay.'
+            },
+            {
+                id: 11,
+                name: 'Demleme Kış Çayı',
+                category: 'Çay Seçkisi',
+                price: 110,
+                badge: 'Taze',
+                description: 'Ihlamur, tarçın çubuğu, kurutulmuş portakal dilimi, karanfil ve zencefil ile şömine başına özel sıcak demleme.'
+            },
+            {
+                id: 12,
+                name: 'Earl Grey Bergamot Demleme',
+                category: 'Çay Seçkisi',
+                price: 95,
+                badge: null,
+                description: 'Doğal bergamot yağıyla aromalandırılmış seçkin siyah yaprak çayı, French press sunumuyla.'
+            },
+            {
+                id: 13,
+                name: 'Taze Demlenmiş Rize Çayı',
+                category: 'Çay Seçkisi',
+                price: 55,
+                badge: null,
+                description: 'İnce belli bardakta tavşan kanı deminde klasik Türk çayı.'
+            },
+
+            // Tatlılar
+            {
+                id: 14,
+                name: 'San Sebastian Cheesecake',
+                category: 'Tatlılar',
+                price: 210,
+                badge: 'En Çok Tercih Edilen',
+                description: 'İçi akışkan, üzeri karamelize günlük fırınlanmış cheesecake; sıcak Belçika çikolata sosu eşliğinde.'
+            },
+            {
+                id: 15,
+                name: 'Belçika Çikolatalı Brownie',
+                category: 'Tatlılar',
+                price: 185,
+                badge: 'Barista Önerisi',
+                description: 'Yoğun bitter Belçika çikolatası ile hazırlanan dışı hafif kıtır, içi ıslak sıcak brownie.'
+            },
+            {
+                id: 16,
+                name: 'Klasik İtalyan Tiramisu',
+                category: 'Tatlılar',
+                price: 195,
+                badge: 'Taze',
+                description: 'Mascarpone kreması, espresso ile ıslatılmış kedidili bisküvi ve ham kakao dokunuşu.'
+            },
+            {
+                id: 17,
+                name: 'Sütlü Çikolatalı Magnolia',
+                category: 'Tatlılar',
+                price: 175,
+                badge: 'Taze',
+                description: 'İpeksi vanilyalı pastacı kreması, kıtır bisküvi katmanları ve yumuşak sütlü çikolata ganaj.'
+            },
+
+            // Atıştırmalıklar
+            {
+                id: 18,
+                name: 'Çıtır Kruvasan Sandviç',
+                category: 'Atıştırmalıklar',
+                price: 215,
+                badge: 'Barista Önerisi',
+                description: 'Tereyağlı taze kruvasan içinde hindi füme, çedar peyniri, roka ve özel hardal sos.'
+            },
+            {
+                id: 19,
+                name: 'Ekşi Mayalı Kavurmalı Kaşarlı Tost',
+                category: 'Atıştırmalıklar',
+                price: 195,
+                badge: 'En Çok Tercih Edilen',
+                description: 'Taş fırın ekşi mayalı ekmekte dana kavurma, erimiş kaşar peyniri ve baharatlı zeytin eşliğinde.'
+            },
+            {
+                id: 20,
+                name: 'Akdeniz Yeşillikli Bazlama Tost',
+                category: 'Atıştırmalıklar',
+                price: 165,
+                badge: 'Taze',
+                description: 'Sıcak bazlama arasında beyaz peynir, kurutulmuş domates, kekik ve pesto sos.'
+            }
+        ];
+
+        // Aktif Menü Durumu
+        let activeCategory = 'Tümü';
+        let searchQuery = '';
+
+        /**
+         * Modern bildirim (toast) mesajı gösterir.
+         * @param {string} message - Bildirim metni
+         * @param {'forest'|'gold'|'error'} variant - Görsel stil
+         */
+        function showToast(message, variant = 'forest') {
+            try {
+                const container = document.getElementById('toast-container');
+                if (!container) return;
+
+                const styles = {
+                    forest: 'bg-camellia-forest text-camellia-cream border-camellia-gold/40',
+                    gold: 'bg-camellia-goldDark text-white border-camellia-gold',
+                    error: 'bg-rose-800 text-white border-rose-700'
+                };
+
+                const el = document.createElement('div');
+                el.className = `pointer-events-auto flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl border shadow-xl text-sm font-medium transition-all duration-300 ${styles[variant] || styles.forest}`;
+                el.innerHTML = `
+                    <span>${message}</span>
+                    <button type="button" class="opacity-80 hover:opacity-100 font-bold px-1" aria-label="Kapat">&times;</button>
+                `;
+
+                el.querySelector('button').addEventListener('click', () => el.remove());
+                container.appendChild(el);
+
+                setTimeout(() => {
+                    el.classList.add('opacity-0', '-translate-y-2');
+                    setTimeout(() => el.remove(), 300);
+                }, 3800);
+            } catch (err) {
+                console.error('Toast hatası:', err);
+            }
+        }
+
+        /**
+         * iFrame uyumlu güvenli pano kopyalama yardımcı fonksiyonu.
+         * @param {string} text
+         * @returns {boolean}
+         */
+        function copyToClipboardSafe(text) {
+            try {
+                const area = document.createElement('textarea');
+                area.value = text;
+                area.setAttribute('readonly', '');
+                area.style.position = 'fixed';
+                area.style.left = '-9999px';
+                document.body.appendChild(area);
+                area.select();
+                area.setSelectionRange(0, 99999);
+                const result = document.execCommand('copy');
+                document.body.removeChild(area);
+                return result;
+            } catch (err) {
+                console.error('Kopyalama hatası:', err);
+                return false;
+            }
+        }
+
+        /**
+         * Kategoriye uygun zarif SVG ikonu döndürür.
+         * @param {string} category
+         * @returns {string}
+         */
+        function getCategoryIcon(category) {
+            switch (category) {
+                case 'Özel Kahveler':
+                    return '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9h12v5a5 5 0 01-5 5H9a5 5 0 01-5-5V9zm12 2h2a2.5 2.5 0 010 5h-2M8 5.5c0-1 1-1.5 1-2.5M12 5.5c0-1 1-1.5 1-2.5"/></svg>';
+                case 'Soğuk İçecekler':
+                    return '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h10l-1.2 12a2 2 0 01-2 1.8h-3.6a2 2 0 01-2-1.8L7 7zm5-4v4m-2 4h4"/></svg>';
+                case 'Çay Seçkisi':
+                    return '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21c4.5-2.5 7-6.5 7-11.5C15 9.5 12 12 12 16c0-4-3-6.5-7-6.5 0 5 2.5 9 7 11.5z"/></svg>';
+                case 'Tatlılar':
+                    return '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 13h16v6a2 2 0 01-2 2H6a2 2 0 01-2-2v-6zm1-1l7-7 7 7M9 17h6"/></svg>';
+                default:
+                    return '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 0116 0H4zm1 0v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>';
+            }
+        }
+
+        /**
+         * Rozet adına göre renk sınıfı döndürür.
+         * @param {string} badge
+         * @returns {string}
+         */
+        function getBadgeStyle(badge) {
+            if (badge === 'Barista Önerisi') {
+                return 'bg-camellia-forest text-camellia-gold';
+            }
+            if (badge === 'En Çok Tercih Edilen') {
+                return 'bg-camellia-goldSoft text-camellia-goldDark border border-camellia-gold/30';
+            }
+            return 'bg-emerald-900/10 text-camellia-forest border border-camellia-forest/15';
+        }
+
+        /**
+         * Kategori filtre haplarını oluşturur.
+         */
+        function renderCategoryPills() {
+            const container = document.getElementById('category-pills');
+            if (!container) return;
+
+            container.innerHTML = CATEGORIES.map(cat => {
+                const isActive = cat === activeCategory;
+                const count = cat === 'Tümü'
+                    ? MENU_ITEMS.length
+                    : MENU_ITEMS.filter(item => item.category === cat).length;
+
+                const classes = isActive
+                    ? 'bg-camellia-forest text-camellia-cream border-camellia-forest shadow-sm'
+                    : 'bg-camellia-cream text-camellia-mocha border-camellia-sandBorder hover:border-camellia-gold hover:text-camellia-forest';
+
+                return `
+                    <button
+                        type="button"
+                        role="tab"
+                        aria-selected="${isActive}"
+                        onclick="selectMenuCategory('${cat}')"
+                        class="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-full border text-xs sm:text-sm font-semibold transition-all ${classes}"
+                    >
+                        <span>${cat}</span>
+                        <span class="text-[11px] px-1.5 py-0.5 rounded-full ${isActive ? 'bg-white/15 text-camellia-gold' : 'bg-camellia-sand text-camellia-mocha'}">${count}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        /**
+         * Aktif kategori ve arama kelimesine göre menü kartlarını çizer.
+         */
+        function renderMenuItems() {
+            const grid = document.getElementById('menu-grid');
+            const emptyState = document.getElementById('menu-empty');
+            const countLabel = document.getElementById('menu-count-label');
+            if (!grid || !emptyState) return;
+
+            const normalizedQuery = searchQuery.trim().toLocaleLowerCase('tr-TR');
+
+            const filtered = MENU_ITEMS.filter(item => {
+                const matchesCategory = activeCategory === 'Tümü' || item.category === activeCategory;
+                const matchesQuery = !normalizedQuery
+                    || item.name.toLocaleLowerCase('tr-TR').includes(normalizedQuery)
+                    || item.description.toLocaleLowerCase('tr-TR').includes(normalizedQuery)
+                    || item.category.toLocaleLowerCase('tr-TR').includes(normalizedQuery);
+                return matchesCategory && matchesQuery;
+            });
+
+            if (countLabel) {
+                countLabel.textContent = `${filtered.length} lezzet listeleniyor`;
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(item => `
+                <article class="bg-camellia-cream rounded-3xl p-5 sm:p-6 border border-camellia-sandBorder shadow-card hover:shadow-boutique hover:border-camellia-gold/50 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-3">
+                            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-camellia-mocha/80">
+                                <span class="w-7 h-7 rounded-lg bg-camellia-sand text-camellia-forest flex items-center justify-center group-hover:bg-camellia-forest group-hover:text-camellia-gold transition-colors">
+                                    ${getCategoryIcon(item.category)}
+                                </span>
+                                <span>${item.category}</span>
+                            </span>
+                            ${item.badge ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0 ${getBadgeStyle(item.badge)}">${item.badge}</span>` : ''}
+                        </div>
+
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="font-serif font-semibold text-lg sm:text-xl text-camellia-forest group-hover:text-camellia-goldDark transition-colors leading-snug">
+                                ${item.name}
+                            </h3>
+                            <span class="font-sans font-extrabold text-base sm:text-lg text-camellia-forest shrink-0 whitespace-nowrap">
+                                ${item.price} <span class="text-xs font-bold text-camellia-goldDark">₺</span>
+                            </span>
+                        </div>
+
+                        <p class="mt-2.5 text-xs sm:text-sm text-camellia-mocha leading-relaxed">
+                            ${item.description}
+                        </p>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        /**
+         * Menü kategorisini değiştirir.
+         * @param {string} category
+         */
+        function selectMenuCategory(category) {
+            activeCategory = category;
+            renderCategoryPills();
+            renderMenuItems();
+        }
+
+        /**
+         * Arama kutusunu temizler.
+         */
+        function clearMenuSearch() {
+            const input = document.getElementById('menu-search');
+            const clearBtn = document.getElementById('clear-search-btn');
+            searchQuery = '';
+            if (input) {
+                input.value = '';
+                input.focus();
+            }
+            if (clearBtn) clearBtn.classList.add('hidden');
+            renderMenuItems();
+        }
+
+        /**
+         * Tüm menü filtrelerini sıfırlar.
+         */
+        function resetMenuFilters() {
+            activeCategory = 'Tümü';
+            searchQuery = '';
+            const input = document.getElementById('menu-search');
+            const clearBtn = document.getElementById('clear-search-btn');
+            if (input) input.value = '';
+            if (clearBtn) clearBtn.classList.add('hidden');
+            renderCategoryPills();
+            renderMenuItems();
+        }
+
+        /**
+         * Masa QR Standı önizleme modalını açar.
+         */
+        function openQrModal() {
+            const modal = document.getElementById('qr-modal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        /**
+         * Masa QR Standı önizleme modalını kapatır.
+         */
+        function closeQrModal() {
+            const modal = document.getElementById('qr-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        /**
+         * Kafe adresini panoya kopyalar.
+         */
+        function copyCafeAddress() {
+            if (copyToClipboardSafe(CAFE_ADDRESS)) {
+                showToast('The Camellia Cafe adresi panoya kopyalandı.', 'forest');
+            } else {
+                showToast('Adres kopyalanamadı, lütfen manuel seçiniz.', 'error');
+            }
+        }
+
+        /**
+         * YYYY-MM-DD tarihini okunaklı Türkçe tarihe çevirir.
+         * @param {string} isoDate
+         * @returns {string}
+         */
+        function formatTurkishDate(isoDate) {
+            try {
+                if (!isoDate) return 'Belirtilmedi';
+                const parts = isoDate.split('-');
+                if (parts.length !== 3) return isoDate;
+                return `${parts[2]}.${parts[1]}.${parts[0]}`;
+            } catch (err) {
+                return isoDate;
+            }
+        }
+
+        /**
+         * Rezervasyon formundan düzenli WhatsApp mesajı oluşturur.
+         * @returns {string|null}
+         */
+        function buildReservationMessage() {
+            const nameInput = document.getElementById('res-name');
+            const nameError = document.getElementById('res-name-error');
+            const guests = document.getElementById('res-guests')?.value || '2 Kişi';
+            const dateVal = document.getElementById('res-date')?.value || '';
+            const timeVal = document.getElementById('res-time')?.value || '19:00';
+            const seating = document.getElementById('res-seating')?.value || 'Fark Etmez';
+            const note = document.getElementById('res-note')?.value.trim() || '';
+
+            const guestName = nameInput ? nameInput.value.trim() : '';
+
+            if (!guestName) {
+                if (nameError) nameError.classList.remove('hidden');
+                if (nameInput) {
+                    nameInput.classList.add('border-rose-600', 'ring-2', 'ring-rose-200');
+                    nameInput.focus();
+                }
+                showToast('Lütfen rezervasyon için adınızı ve soyadınızı giriniz.', 'error');
+                return null;
+            }
+
+            if (nameError) nameError.classList.add('hidden');
+            if (nameInput) nameInput.classList.remove('border-rose-600', 'ring-2', 'ring-rose-200');
+
+            const lines = [
+                '☕ *Masa Rezervasyon Talebi — The Camellia Cafe*',
+                '--------------------------------',
+                `👤 *Ad Soyad:* ${guestName}`,
+                `👥 *Kişi Sayısı:* ${guests}`,
+                `📅 *Tarih:* ${formatTurkishDate(dateVal)}`,
+                `🕒 *Saat:* ${timeVal}`,
+                `🔥 *Oturma Alanı:* ${seating}`
+            ];
+
+            if (note) {
+                lines.push(`📝 *Not:* ${note}`);
+            }
+
+            lines.push('--------------------------------');
+            lines.push('Merhaba, bu tarih ve saat için uygun masanız var mı?');
+
+            return lines.join('\n');
+        }
+
+        /**
+         * Rezervasyon metnini panoya kopyalar.
+         */
+        function copyReservationMessage() {
+            const msg = buildReservationMessage();
+            if (!msg) return;
+            if (copyToClipboardSafe(msg)) {
+                showToast('Rezervasyon mesajınız kopyalandı!', 'forest');
+            }
+        }
+
+        /**
+         * Saat 10:00 - 00:00 aralığına göre canlı açık/kapalı durumunu günceller.
+         */
+        function updateOpenStatus() {
+            try {
+                const hour = new Date().getHours();
+                const isOpen = hour >= 10 && hour <= 23;
+                const dot = document.getElementById('status-dot');
+                const text = document.getElementById('status-text');
+                const badge = document.getElementById('hours-badge');
+
+                if (dot && text) {
+                    if (isOpen) {
+                        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse';
+                        text.textContent = 'Şu An Açık • Hizmetinizdeyiz';
+                    } else {
+                        dot.className = 'w-2.5 h-2.5 rounded-full bg-camellia-gold';
+                        text.textContent = 'Sabah 10:00\'da Açılıyoruz';
+                    }
+                }
+                if (badge) {
+                    badge.textContent = isOpen ? 'Şu An Açık' : 'Her Gün 10:00 – 00:00';
+                }
+            } catch (err) {
+                console.error('Durum güncelleme hatası:', err);
+            }
+        }
+
+        // Sayfa Yüklendiğinde Tüm Etkileşimleri Başlat
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                // Yıl ve açık/kapalı durumu
+                const yearEl = document.getElementById('footer-year');
+                if (yearEl) yearEl.textContent = new Date().getFullYear();
+                updateOpenStatus();
+
+                // Rezervasyon tarih alanını bugüne ayarla
+                const dateInput = document.getElementById('res-date');
+                if (dateInput) {
+                    const today = new Date();
+                    const yyyy = today.getFullYear();
+                    const mm = String(today.getMonth() + 1).padStart(2, '0');
+                    const dd = String(today.getDate()).padStart(2, '0');
+                    const formattedToday = `${yyyy}-${mm}-${dd}`;
+                    dateInput.value = formattedToday;
+                    dateInput.min = formattedToday;
+                }
+
+                // Menüyü ilk kez çiz
+                renderCategoryPills();
+                renderMenuItems();
+
+                // Menü canlı arama
+                const searchInput = document.getElementById('menu-search');
+                const clearBtn = document.getElementById('clear-search-btn');
+                if (searchInput) {
+                    searchInput.addEventListener('input', (e) => {
+                        searchQuery = e.target.value;
+                        if (clearBtn) {
+                            clearBtn.classList.toggle('hidden', searchQuery.trim().length === 0);
+                        }
+                        renderMenuItems();
+                    });
+                }
+
+                // Mobil hamburger menü
+                const mobileBtn = document.getElementById('mobile-menu-btn');
+                const mobileMenu = document.getElementById('mobile-menu');
+                const iconOpen = document.getElementById('icon-open');
+                const iconClose = document.getElementById('icon-close');
+                const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+                function toggleMobileMenu(forceClose = false) {
+                    if (!mobileMenu || !mobileBtn) return;
+                    const isHidden = mobileMenu.classList.contains('hidden');
+                    const openNext = forceClose ? false : isHidden;
+
+                    mobileMenu.classList.toggle('hidden', !openNext);
+                    mobileBtn.setAttribute('aria-expanded', String(openNext));
+                    if (iconOpen) iconOpen.classList.toggle('hidden', openNext);
+                    if (iconClose) iconClose.classList.toggle('hidden', !openNext);
+                }
+
+                if (mobileBtn) {
+                    mobileBtn.addEventListener('click', () => toggleMobileMenu());
+                }
+                mobileLinks.forEach(link => {
+                    link.addEventListener('click', () => toggleMobileMenu(true));
+                });
+
+                // Oturma alanı seçim hapları
+                const seatPills = document.querySelectorAll('.seat-pill');
+                const seatingInput = document.getElementById('res-seating');
+                seatPills.forEach(pill => {
+                    pill.addEventListener('click', () => {
+                        const selected = pill.getAttribute('data-seat');
+                        if (seatingInput && selected) seatingInput.value = selected;
+
+                        seatPills.forEach(p => {
+                            p.className = 'seat-pill px-3 py-2.5 rounded-xl border border-camellia-sandBorder bg-white text-camellia-mocha hover:border-camellia-gold font-semibold text-xs sm:text-sm transition-all';
+                        });
+                        pill.className = 'seat-pill px-3 py-2.5 rounded-xl border-2 border-camellia-forest bg-camellia-forest text-camellia-cream font-bold text-xs sm:text-sm transition-all';
+                    });
+                });
+
+                // İsim alanı yazılırken hata stilini kaldır
+                const resName = document.getElementById('res-name');
+                const resNameError = document.getElementById('res-name-error');
+                if (resName) {
+                    resName.addEventListener('input', () => {
+                        if (resName.value.trim().length > 0) {
+                            if (resNameError) resNameError.classList.add('hidden');
+                            resName.classList.remove('border-rose-600', 'ring-2', 'ring-rose-200');
+                        }
+                    });
+                }
+
+                // Rezervasyon formu WhatsApp gönderimi
+                const reservationForm = document.getElementById('reservation-form');
+                if (reservationForm) {
+                    reservationForm.addEventListener('submit', (e) => {
+                        e.preventDefault();
+                        const message = buildReservationMessage();
+                        if (!message) return;
+
+                        const encoded = encodeURIComponent(message);
+                        const waUrl = `https://wa.me/${CAFE_WHATSAPP}?text=${encoded}`;
+
+                        showToast('WhatsApp rezervasyon mesajınız açılıyor...', 'forest');
+                        window.open(waUrl, '_blank', 'noopener,noreferrer');
+                    });
+                }
+
+                // QR Modal arka plan tıklaması ve ESC tuşu ile kapanma
+                const qrModal = document.getElementById('qr-modal');
+                if (qrModal) {
+                    qrModal.addEventListener('click', (e) => {
+                        if (e.target === qrModal) closeQrModal();
+                    });
+                }
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') closeQrModal();
+                });
+
+            } catch (err) {
+                console.error('Başlatma hatası:', err);
+            }
+        });
+    </script>
+</body>
+</html>
